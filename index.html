@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arbitrum — профессиональные адвокатские и юридические услуги в Москве. Консультации, представительство в суде, составление договоров. Не связаны с криптовалютами или финансовыми сервисами.">
+  <title>Arbitrum — Адвокатские и юридические услуги</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #333;
+      background-color: #f9f9f9;
+      text-align: center;
+    }
+    header {
+      background-color: #1E3A8A;
+      color: white;
+      padding: 40px 20px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 2.5em;
+    }
+    .disclaimer {
+      font-size: 0.9em;
+      margin-top: 10px;
+      color: #fff;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 20px auto;
+      padding: 0 20px;
+    }
+    .section {
+      margin: 40px 0;
+    }
+    h2 {
+      color: #1E3A8A;
+      font-size: 2em;
+    }
+    .button {
+      display: inline-block;
+      padding: 12px 24px;
+      margin: 10px;
+      background-color: #1E3A8A;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1.1em;
+    }
+    .button:hover {
+      background-color: #1C2A6B;
+    }
+    .contact-form {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      max-width: 500px;
+      margin: 20px auto;
+    }
+    .contact-form label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+    }
+    .contact-form input[type="submit"] {
+      background-color: #1E3A8A;
+      color: white;
+      border: none;
+      padding: 12px;
+      cursor: pointer;
+    }
+    .contact-form input[type="submit"]:hover {
+      background-color: #1C2A6B;
+    }
+    footer {
+      background-color: #333;
+      color: white;
+      padding: 20px;
+      margin-top: 40px;
+    }
+    footer a {
+      color: #1E3A8A;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1000;
+    }
+    .modal-content {
+      background-color: white;
+      margin: 15% auto;
+      padding: 20px;
+      border-radius: 8px;
+      max-width: 500px;
+      position: relative;
+    }
+    .close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5em;
+      cursor: pointer;
+      color: #333;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 1.8em; }
+      h2 { font-size: 1.5em; }
+      .button { font-size: 1em; padding: 10px 20px; }
+      .modal-content { margin: 20% auto; width: 80%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Arbitrum</h1>
+    <p>Профессиональные адвокатские и юридические услуги</p>
+    <p class="disclaimer">Arbitrum не связан с криптовалютами или финансовыми сервисами.</p>
+  </header>
+
+  <div class="container">
+    <!-- Услуги -->
+    <div class="section" id="services">
+      <h2>Наши услуги</h2>
+      <p>Мы предоставляем полный спектр юридических услуг для частных лиц и бизнеса.</p>
+      <div>
+        <a class="button" onclick="openModal('consulting')">Юридические консультации</a>
+        <a class="button" onclick="openModal('court')">Представительство в суде</a>
+        <a class="button" onclick="openModal('contracts')">Составление договоров</a>
+      </div>
+    </div>
+
+    <!-- О нас -->
+    <div class="section" id="about">
+      <h2>О нас</h2>
+      <p>Arbitrum — команда опытных адвокатов и юристов, работающих в Москве. Мы помогаем решать правовые вопросы любой сложности, обеспечивая индивидуальный подход и высокое качество услуг.</p>
+    </div>
+
+    <!-- Контакты -->
+    <div class="section" id="contact">
+      <h2>Свяжитесь с нами</h2>
+      <p>Оставьте заявку, и мы свяжемся с вами в ближайшее время.</p>
+      <div class="contact-form">
+        <form action="/submit-contact" method="POST">
+          <label for="name">Имя</label>
+          <input type="text" id="name" name="name" placeholder="Ваше имя" required>
+
+          <label for="email">Электронная почта</label>
+          <input type="email" id="email" name="email" placeholder="Ваш email" required>
+
+          <label for="message">Сообщение</label>
+          <textarea id="message" name="message" placeholder="Опишите ваш вопрос" required></textarea>
+
+          <input type="submit" value="Отправить">
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modals -->
+  <div id="consulting" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('consulting')">&times;</span>
+      <h3>Юридические консультации</h3>
+      <p>Мы предоставляем профессиональные консультации по любым правовым вопросам, включая семейное, трудовое и гражданское право. Наши эксперты помогут вам разобраться в сложных ситуациях и предложат оптимальные решения.</p>
+    </div>
+  </div>
+  <div id="court" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('court')">&times;</span>
+      <h3>Представительство в суде</h3>
+      <p>Наши адвокаты представят ваши интересы в судах всех инстанций. Мы обеспечим качественную подготовку документов и эффективную защиту ваших прав.</p>
+    </div>
+  </div>
+  <div id="contracts" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('contracts')">&times;</span>
+      <h3>Составление договоров</h3>
+      <p>Мы разработаем для вас договоры любой сложности, включая куплю-продажу, аренду и трудовые соглашения, с учетом всех правовых норм.</p>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Arbitrum. Все права защищены.</p>
+    <p><a href="/privacy">Политика конфиденциальности</a> | <a href="/terms">Условия использования</a> | <a href="/contact">Контакты</a></p>
+  </footer>
+
+  <script>
+    function openModal(modalId) {
+      document.getElementById(modalId).style.display = 'block';
+    }
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = 'none';
+    }
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      if (event.target.classList.contains('modal')) {
+        event.target.style.display = 'none';
+      }
+    }
+  </script>
+</body>
+</html>
